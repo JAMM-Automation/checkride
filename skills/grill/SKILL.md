@@ -3,7 +3,7 @@ name: grill
 description: A hard, structured interrogation of a new task before any action — a decision tree, questions in rounds, until no branch is left silently assumed. Ends with "Shared understanding + Done criteria". Run it only after the user explicitly agrees to an offer to grill the task, or on their direct request. Domain branches come from the project profile.
 argument-hint: [short task description]
 disallowed-tools: AskUserQuestion, Task, Agent
-allowed-tools: Read, Glob, Grep
+allowed-tools: Read, Glob, Grep, Bash(git log:*)
 effort: high
 ---
 
@@ -28,7 +28,8 @@ The **frontier** is every question whose preconditions are **already settled** �
 1. Compute the frontier.
 2. Ask **the whole frontier in one round**, numbered.
 3. **Wait for the answers.** Do not work.
-4. The answers push the frontier outward — compute it again; next round.
+4. **After a pause — check the area.** An hour or more passed, the day changed, or other sessions work in the area → `git log --since="<time of the previous round>" --oneline -- <the task's source-of-truth and plan folders from round 0>` + the task's tracker lines. Something new → drop the questions it settled from the round, marked "settled in `<commit>`", instead of asking them again.
+5. The answers push the frontier outward — compute it again; next round.
 
 A question whose answer depends on another question that is **still open** in this round belongs to the **next** round. Mixing levels of the tree is the main mistake.
 
@@ -102,4 +103,5 @@ Then — **stop and wait for explicit confirmation**. Do not start work under an
 - Do not ask next-level questions together with the current level.
 - Do not start working "while they are answering".
 - Do not grill forever: empty frontier → finale.
+- Do not ask, after a pause, a question that work in other sessions may have settled, without checking the area (step 4 of the mechanics).
 - Do not publish or mutate anything during grilling. At all.

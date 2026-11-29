@@ -11,7 +11,7 @@
     {
       "name": "checkride",
       "source": "./",
-      "description": "Plan, challenge, act, verify: a task workflow for Claude Code where nothing is called done without an independent check."
+      "description": "Plan, challenge, act, verify: a task workflow for Claude Code where nothing is called done without an independent check, plus a housekeeping standard for the tracker, plans and archive."
     }
   ]
 }

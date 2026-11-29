@@ -105,4 +105,4 @@ Planned 4 criteria, closed 4:
 
 Then `checkride:validator` — it gets the criteria and the file paths, not this summary. It runs its own requests against the live API, and its "what could be missed" pass finds one thing: the API docs page still says "no rate limits". That becomes a fix and a line in the task file.
 
-You answer "close". `/checkride:save` writes the session note, moves the task line to the archive, puts the lesson "decide fail-open vs fail-closed for every new dependency in the request path" into the file your project reads for middleware work, and commits.
+You answer "close". `/checkride:save` checks that nothing temporary is left, moves the task line and the plan to the archive, puts the lesson "decide fail-open vs fail-closed for every new dependency in the request path" into the file your project reads for middleware work, and commits.

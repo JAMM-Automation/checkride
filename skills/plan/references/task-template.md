@@ -48,6 +48,6 @@ Path: `‹plans from the profile›/<slug>.md`.
 - **Statuses:** ⬜ not started · 🔄 in progress · ✅ closed with proof · ❌ failed · ⚠️ not machine-checkable. Proof is command output or a commit hash, not a retelling.
 - **After approval, the content of stage and criteria rows is not rewritten** — only "Status · proof" changes; a content change is a line in "Changes and cuts". For a large task, the copy at approval time lives in `<slug>/approved.md`. Rewriting a row is how requirements silently disappear.
 - **Removing a requirement or a criterion** is allowed only as a line in "Changes and cuts" — that is how the validator tells a deliberate decision from a lost requirement.
-- **"Open" is empty before close:** every line is closed or moved to the backlog.
+- **"Open" is empty before close:** every line is closed or moved to the tracker.
 - **What does not belong here:** a journal (history is `git log` plus the proof in stage rows), lessons (`/checkride:save` puts them where they will be read; here only a one-line turn after a FAIL), retold context, criteria written twice.
 - **Resuming in a new session:** read the file → the first row in "Stages" that is not ✅. That is why statuses must be honest and updated after every stage, not at the end.

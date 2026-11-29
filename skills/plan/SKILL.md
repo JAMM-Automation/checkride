@@ -30,7 +30,7 @@ Small → just do it without this skill. Unsure between two sizes → take the b
 **Guards — silently, before the first question:**
 - A routine run or content from an existing process → this skill and the validator do not run; use the existing skill directly.
 - Out of scope for this repo (`## Guards` in the profile) → one redirect sentence from the profile and **stop**.
-- A plan on this topic already exists (`ls ‹plans› | grep -i <topic>` + grep ‹trackers›) → **update it, do not create a second one**.
+- A plan on this topic already exists (`ls ‹plans› | grep -i <topic>` + grep ‹tracker›) → **update it, do not create a second one**. A brief for the task in ‹plans› is that same file: grow it into the task file and take its "Ideas" into the work. A new file = the tag in lower case, the tag starts with a category (`${CLAUDE_PLUGIN_ROOT}/references/tracking.md`).
 
 **I read the facts myself:** the relevant source of truth, data schema, existing processes, current texts and settings. Asking the user for anything Read/Grep/Bash can find is not allowed.
 
@@ -93,8 +93,8 @@ For every stage:
    ```
    Anything open → back to step 4.
 2. **Validator** (large, production changed or something irreversible): run `checkride:validator` with the criteria, the task-file path and the profile — **without my execution report**. FAIL → step 4 and validate again. NOT-VERIFIABLE → to the user for a manual check. Every "what could be missed" finding is either worked through or dismissed with a line in the task file. Large without production → no validator, but I go through its four "what could be missed" classes myself (lost requirements, consequences of additions, references to cancelled things, forgotten traces), one command each, result as a line in the task file.
-3. **No multi-day monitoring by default.** The deadline is the first real run of what changed; the check happens once. Whatever cannot be seen before close → one line in ‹backlog› with a trigger, and the task closes.
-4. **Close.** "Open" is empty or moved to the backlog → commit your files per `## Saving` in the profile. Large: "N of N criteria confirmed. Close?" and wait for "yes". Then `/checkride:save` — after the "yes" for large tasks, or at the end of the session for medium ones; it collects the lessons; it is not run while a FAIL is open. The task file stays in ‹plans› as the source of truth; to resume, read the file and continue from the first row that is not ✅.
+3. **No multi-day monitoring by default.** The deadline is the first real run of what changed; the check happens once. Whatever cannot be seen before close → one line in ‹tracker› (Q3 with a ⏰ date or an event trigger; legacy profiles — ‹backlog›), and the task closes. The line carries the full text of the moved criterion, not a shorthand.
+4. **Close.** "Open" is empty or moved to the tracker → commit your files per `## Saving` in the profile. Large: "N of N criteria confirmed. Close?" and wait for "yes". Then `/checkride:save` — after the "yes" for large tasks, or at the end of the session for medium ones; it collects the lessons; it is not run while a FAIL is open. `/checkride:save` moves the task file to ‹plans›/archive/ (kept 14 days, then the history is git); to resume, read the file and continue from the first row that is not ✅.
 
 ## Anti-patterns
 

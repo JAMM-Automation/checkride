@@ -1,5 +1,5 @@
 ---
-checkride-profile: 1
+checkride-profile: 2
 ---
 # checkride project profile
 
@@ -17,13 +17,13 @@ checkride-profile: 1
 - <e.g. "Mobile app, iOS, Android → «This belongs to the mobile repo — open a session there.»">
 
 ## Trackers
-- Priorities: `TODO.md` (sections: Top / In progress / Blockers; one line per task, ≤250 characters)
-- Backlog: `.claude/backlog.md`
-- Task archive: `.claude/archive-tasks.md` (append after `<!-- auto-append below -->`)
-- Plans: `.claude/plans/` · archive `.claude/plans/archive/<YYYY-MM>/`
-- Sessions: `.claude/sessions/` · archive `.claude/sessions/archive/<YYYY-MM>/` (after 30 days)
+> Format and limits: `references/tracking.md` in the plugin. A profile without the `Tracker:` line (or with `checkride-profile: 1`) runs in legacy mode — the 0.1 rules.
+- Tracker: `TODO.md` (one file, sections Q1–Q4)
+- Categories: `PRODUCT` · `INFRA` · `SEC` · `DOCS` · `RESEARCH` (first word of every task tag; replace with your own areas)
+- Task archive: `.claude/archive-tasks.md` (append after `<!-- auto-append below -->`; keeps 14 days)
+- Plans: `.claude/plans` (only `.md` in git; file = tag in lower case; closed → `.claude/plans/archive/`, 14 days)
+- Artifacts: <a dedicated folder outside the repo for viewable session output, e.g. `~/tmp/<repo>/`> (not set → the session's scratch directory)
 - Memory index: none
-- Task tag regex: `\*\*([A-Z0-9-]{3,})\*\*`
 
 ## Lessons
 > Where a lesson goes, so it is read at the moment of work. Area → file → when it gets loaded.
@@ -49,10 +49,11 @@ checkride-profile: 1
 - Forbidden for the validator: <anything beyond the default read-only rules>
 
 ## Saving
-- Commit: allowlist (only files the session touched for its topic)
+- Commit: allowlist (only files the session touched for its topic; or `safe-dirs: <folders>`)
 - Push: no
 - Tag: only for major sessions
-- Hygiene: <commands to run on every save, e.g. `npm run lint --silent`>
+- Hygiene: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/check_tracker.py` (optional, needs Python 3; delete the line if you do not use it)
+- Hygiene: <other commands to run on every save, e.g. `npm run lint --silent`>
 - Drift: <condition → recipe file, e.g. "migrations/ changed → read docs/db.md §Drift">
 
 ## Grilling

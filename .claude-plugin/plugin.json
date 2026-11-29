@@ -1,7 +1,7 @@
 {
   "name": "checkride",
-  "version": "0.1.1",
-  "description": "Plan, challenge, act, verify: a task workflow for Claude Code where nothing is called done without an independent check. Skills: plan, grill, save. Agents: architect, skeptic, validator, creative-director.",
+  "version": "0.2.0",
+  "description": "Plan, challenge, act, verify: a task workflow for Claude Code where nothing is called done without an independent check. Skills: plan, grill, save, audit. Agents: architect, skeptic, validator, creative-director. Housekeeping standard with optional stdlib-only Python checks.",
   "author": {
     "name": "JAMM Automation",
     "url": "https://github.com/JAMM-Automation"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/JAMM-Automation/checkride",
   "repository": "https://github.com/JAMM-Automation/checkride",
   "license": "MIT",
-  "keywords": ["workflow", "planning", "verification", "code-review", "agents", "definition-of-done"]
+  "keywords": ["workflow", "planning", "verification", "code-review", "agents", "definition-of-done", "housekeeping"]
 }

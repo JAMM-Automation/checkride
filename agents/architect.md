@@ -34,7 +34,7 @@ Mandatory reading:
 
 Targeted reading on the topic:
 - the relevant rules and reference docs of the repo
-- relevant session notes from the sessions folder in the profile (scan, then read)
+- `git log` of the area and archived plans of similar tasks (legacy profiles: session notes from the sessions folder)
 - the existing code and config files that are affected
 - the registries from `## Registries` in the profile (workflows, scripts, infrastructure), if the task touches them
 
@@ -72,7 +72,7 @@ Use Glob + Grep to:
 ### 6. Migration order
 
 For breaking changes — a safe sequence:
-- Stage 0: backup (always first)
+- Stage 0: backup — a git tag such as `pre-refactor-<date>` plus a copy of anything untracked (always first)
 - Stage 1: non-breaking preparation
 - Stage 2: additive changes (alongside the old)
 - Stage 3: switch / cutover

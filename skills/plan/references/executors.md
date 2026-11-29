@@ -16,7 +16,7 @@ for base, pat in [(root, ".claude/skills/*/SKILL.md"), (root, ".claude/agents/*.
 EOF
 ```
 
-Built-in skills and agents are already listed in the session context — do not search for them. `## Executors` in the profile (if present) adds extra folders and repo-specific restrictions.
+No Python → `ls` the same folders and read the frontmatter. Built-in skills and agents are already listed in the session context — do not search for them. `## Executors` in the profile (if present) adds extra folders and repo-specific restrictions.
 
 A stage is covered by an existing tool if its description matches the stage's **action**, not just its topic. Partly covered → executor = that tool + a line "what is missing".
 
@@ -47,6 +47,7 @@ Give a mechanical executor **a ready list in the brief** (files, a replacement t
 1. **Mission and reading** — one line on what, why and which stage; exact paths to read; from a shared file (the task file) only its own section: every extra re-read is multiplied by the number of agents.
 2. **Spec and report** — the goal, hard constraints, the stage's check command; a report in numbers (counters, check output, artifact path), not a list of files. If the stage depends on a precondition, put the precondition and its check command in the brief: the executor runs it first; a mismatch → stop and report.
 3. **Discipline** — write nothing outside its stage's files (in particular `CLAUDE.md`, auto-loaded rules, production) · absolute paths, no `cd` in compound commands · for a subagent: do not spawn your own subagents, do not use background runs · the brief is self-contained: if the executor dies, re-run the same brief unchanged.
+- **A brief that asks for an action needs an agent with the tool for it:** "write the file" to an agent without `Write` = an empty result; check `tools:` in its frontmatter before the launch, or take the write yourself.
 
 **Long runs (ETA over 30–40 minutes)** — in the brief (commands below assume a Unix shell; adapt them on Windows): first check with `pgrep -f` that the process is not already running; launch it as a separate process (`nohup … & disown`) that survives turn boundaries and the agent's death, and return `launched` + PID + log path. Set up a background watcher that also catches crashes: the process is dead without a completion marker → report + log tail.
 

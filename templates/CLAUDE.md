@@ -50,7 +50,9 @@ Before accepting a plan or approach, run it through three lenses: **simpler?** (
 
 ## At the end
 
-After a task is closed and verified — `/checkride:save`: a session note, tracker updates, lessons into the files where they will be read, a commit.
+After a task is closed and verified — `/checkride:save`: the task line leaves the tracker for the archive, lessons go into the files where they will be read, nothing temporary is left behind, and the session ends with a commit (and a push, if the profile says so).
+
+One tracker, plans in git, a 14-day archive, artifacts outside the repo — the housekeeping standard is `references/tracking.md` in the plugin.
 
 ---
 <!-- checkride by JAMM Automation · MIT · https://github.com/JAMM-Automation/checkride -->
